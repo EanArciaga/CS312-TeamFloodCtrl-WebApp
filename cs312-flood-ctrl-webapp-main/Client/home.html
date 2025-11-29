@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MaryRoutes - Map</title>
+  <link rel="stylesheet" href="home.css">
+  <link rel="icon" href="../res/images/MaryRoutesLogo.png" type="image/svg+xml">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="brand">
+    <img src="../res/images/MaryRoutesLogo.png" alt="MaryRoutes Logo">
+    <span class="navbar-title">MaryRoutes</span>
+  </div>
+</header>
+
+<div class="map-container">
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <div class="search-wrap">
+        <input type="search" id="searchInput" placeholder="Search..." aria-label="Search locations">
+
+        <div class="filter-row">
+          <label for="filter">Filter By:</label>
+          <select id="filter">
+            <option value="">All</option>
+            <option value="classroom">Classroom</option>
+            <option value="restroom">Restroom</option>
+            <option value="utility">Utility</option>
+            <option value="cafeteria">Cafeteria</option>
+            <option value="administrator">Administrator</option>
+          </select>
+
+          <label for="floorFilter">Floor:</label>
+          <select id="floorFilter">
+            <option value="">All</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="location-list" id="locationList">
+        <div style="color: white; text-align: center; padding: 20px;">
+          Loading locations...
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <div class="map-stage">
+    <img src="" alt="Map" class="map-image" id="mapImage">
+  </div>
+
+  <div class="zoom-controls" aria-hidden="false">
+    <button id="zoomOut" class="zoom-btn" aria-label="Zoom out">−</button>
+    <button id="zoomIn" class="zoom-btn" aria-label="Zoom in">+</button>
+  </div>
+
+</div>
+
+<script src="home.js"></script>
+
+</body>
+</html>

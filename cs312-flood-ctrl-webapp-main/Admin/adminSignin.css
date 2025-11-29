@@ -1,0 +1,147 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: url('../res/images/Background.png') center center fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: white;
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Dark overlay behind the glass */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 0;
+  animation: fadeInOverlay 2.0s ease;
+}
+
+/* Glassy container */
+.glass-panel {
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(18px);
+  border-radius: 20px;
+  padding: 50px 70px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  animation: fadeInUp 0.8s ease;
+  z-index: 20;
+}
+
+/* Slight hover float */
+.glass-panel:hover {
+  transform: translateY(-3px);
+  transition: 0.3s ease;
+}
+
+/* Logo */
+.glass-panel img {
+  width: 130px;
+  height: auto;
+  margin-bottom: 25px;
+  transition: transform 0.4s ease;
+}
+
+.glass-panel img:hover {
+  transform: scale(1.07);
+}
+
+/* Headings */
+.glass-panel h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.glass-panel p {
+  margin: 5px 0 20px;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* Username & Password fields*/
+.glass-panel form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.glass-panel label {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Input styling */
+.glass-panel input {
+  width: 250px;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  background: white(255, 255, 255, 0.25);
+  color: black;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* Login button */
+.glass-panel button {
+  width: 250px;
+  padding: 10px;
+  background: #4a90e2;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 5px;
+  transition: all 0.3s ease;
+}
+
+.glass-panel button:hover {
+  background: #5aa0f2;
+  transform: translateY(-2px);
+}
+
+/* Animations */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.glass-panel {
+  animation: fadeInUp 0.8s ease;
+}

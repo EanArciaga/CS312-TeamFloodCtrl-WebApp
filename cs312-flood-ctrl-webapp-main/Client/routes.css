@@ -1,0 +1,113 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: url('../res/images/Background.png') center center fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: white;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Back Button */
+.back-button {
+  display: inline-block;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 3rem;
+  font-weight: 500;
+  margin: 20px 0 0 50px;
+  transition: color 0.2s ease, transform 0.1s ease;
+  cursor: pointer;
+}
+
+.back-button:hover {
+  color: #ffffff;
+  transform: translateX(-3px);
+  text-shadow: 0 0 10px #00bfff, 0 0 20px #00bfff, 0 0 30px #00bfff; /* glow */
+}
+
+/* Header / Title */
+.content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 20px;
+  margin-bottom: 2rem;
+}
+
+.content h1 {
+  margin-bottom: 0px;
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+/* Suggested Routes Section */
+.routes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Route Card Container */
+.route-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 75%;
+  padding: 16px 24px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+  color: white;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.3s ease, transform 0.1s ease;
+  cursor: default;
+}
+
+.route-card:hover {
+  background: rgba(0, 0, 0, 0.50);
+  transform: scale(1.03);
+}
+
+/* Left Info Text */
+.route-info p {
+  margin: 4px 0;
+  font-size: 1em;
+  line-height: 1.4;
+}
+
+/* Emphasized Route Title */
+.route-card strong {
+  font-weight: 600;
+  font-size: 1.1em;
+}
+
+/* O Button */
+.go-btn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.go-btn:hover {
+  background-color: #34d058;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(40, 167, 69, 0.6);
+}
+
+/* Shared Blur Effect (optional) */
+.navbar,
+.menu button,
+.signout {
+  backdrop-filter: blur(8px);
+}

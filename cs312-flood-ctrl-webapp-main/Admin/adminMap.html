@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MaryRoutes Management - Map</title>
+  <link rel="stylesheet" href="adminMap.css">
+  <link rel="icon" href="../res/images/MaryRoutesLogo.png" type="image/svg+xml">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="brand">
+      <img src="../res/images/MaryRoutesLogo.png" alt="MaryRoutes Logo">
+      <span class="navbar-title">MaryRoutes</span>
+    </div>
+  </header>
+
+  <!-- Map Area (grid: left table, right map) -->
+  <div class="map-container">
+
+    <!-- LEFT: Table Panel -->
+    <section class="table-panel" aria-labelledby="locationsHeading">
+      <div class="panel-top">
+        <button id="backBtn" class="back-btn" title="Back">←</button>
+
+        <div class="search-wrap">
+          <input type="search" id="searchInput" placeholder="Search..." aria-label="Search locations">
+          <div class="filter-row">
+            <label for="filter">Filter By:</label>
+            <select id="filter" aria-label="Filter locations">
+              <option value="">All</option>
+              <option value="classroom">Classroom</option>
+              <option value="restroom">Restroom</option>
+              <option value="utility">Utility</option>
+              <option value="cafeteria">Cafeteria</option>
+            </select>
+
+              <label for="floorFilter">Floor:</label>
+              <select id="floorFilter" aria-label="Filter floors">
+                <option value="">All</option>
+                <!-- loaded from js -->
+              </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrapper" role="region" aria-live="polite" aria-label="Location list">
+        <table id="locationsTable" aria-describedby="locationsHeading">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Latitude</th>
+              <th>Longitude</th>
+              <th>Type</th>
+              <th>Floor</th>
+              <th class="center">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="locationList">
+            <!-- Dynamic content will be inserted here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Map -->
+    <div class="map-stage" aria-hidden="false">
+      <img src="../res/images/3rd floor.drawio.png" alt="Map" class="map-image" id="mapImage">
+  </div>
+  
+    <!-- Add Button (unchanged - bottom center) -->
+    <button class="add-btn" id="openForm" aria-label="Add location">+</button>
+
+    <!-- Zoom Controls (center bottom) -->
+    <div class="zoom-controls" aria-hidden="false">
+      <button id="zoomOut" class="zoom-btn" aria-label="Zoom out">−</button>
+      <button id="zoomIn" class="zoom-btn" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+
+  <!-- Popup Overlay (hidden by default) -->
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+      <h2 id="popupTitle">Add / Edit Room</h2>
+      <form id="roomForm">
+        <label>Name:</label>
+        <input id="roomNumber" type="text" placeholder="e.g., D302" required>
+
+        <label>Coordinates (optional):</label>
+        <input id="roomCoords" type="text" placeholder="lat,lng or leave blank">
+
+        <label>Function:</label>
+        <select id="roomFunction" required>
+          <option value="classroom">Classroom</option>
+          <option value="restroom">Restroom</option>
+          <option value="utility">Utility</option>
+          <option value="cafeteria">Cafeteria</option>
+          <option value="administrator">Administrator</option>
+        </select>
+
+        <label>Floor:</label>
+        <select id="roomFloor" required>
+          <option value="">Select floor</option>
+          <option value="3rd">3rd</option>
+        </select>
+
+        <div class="btn-group">
+          <button type="button" class="cancel" id="closeForm">Cancel</button>
+          <button type="submit" class="save" id="saveRoomBtn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+    <!-- DELETE CONFIRMATION POPUP -->
+    <div id="deleteOverlay" class="overlay" aria-hidden="true">
+      <div class="popup delete-popup" role="dialog" aria-modal="true">
+        <h2>Confirm Delete</h2>
+        <p style="margin-top:10px; font-size:15px; text-align: center;">
+          Are you sure you want to delete this room?
+        </p>
+
+        <div class="btn-group">
+          <button id="confirmDeleteBtn" class="action-btn btn-del">Delete</button>
+          <button id="cancelDeleteBtn" class="action-btn btn-edit">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+
+  <!-- Load JavaScript at the end -->
+  <script src="adminMap.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MaryRoutes Management - Floors</title>
+    <link rel="stylesheet" href="adminFloors.css">
+    <link rel="icon" href="../res/images/MaryRoutesLogo.png" type="image/svg+xml">
+</head>
+<body>
+<!-- Navbar -->
+<header class="navbar">
+    <div class="brand">
+        <img src="../res/images/MaryRoutesLogo.png" alt="MaryRoutes Logo">
+        <span class="navbar-title">MaryRoutes</span>
+    </div>
+</header>
+
+<!-- Floors Area (grid: left table, right floor images) -->
+<div class="floors-container">
+
+    <!-- LEFT: Table Panel -->
+    <section class="table-panel" aria-labelledby="floorsHeading">
+        <div class="panel-top">
+            <button id="backBtn" class="back-btn" title="Back">←</button>
+
+            <div class="search-wrap">
+                <input type="search" id="searchInput" placeholder="Search floors..." aria-label="Search floors">
+            </div>
+        </div>
+
+        <div class="table-wrapper" role="region" aria-live="polite" aria-label="Floors list">
+            <table id="floorsTable" aria-describedby="floorsHeading">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Floor Name</th>
+                    <th class="center">Actions</th>
+                </tr>
+                </thead>
+                <tbody id="floorsList">
+                <!-- Dynamic content will be inserted here -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Right: Floor Images Display -->
+    <div class="images-stage" aria-hidden="false">
+        <div class="floor-images-container" id="floorImagesContainer">
+            <!-- Floor images will be dynamically loaded here -->
+            <div class="no-floor-selected">
+                <p>Select a floor to view its map</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Button (bottom center) -->
+    <button class="add-btn" id="openForm" aria-label="Add floor">+</button>
+
+    <!-- Zoom Controls (center bottom) -->
+    <div class="zoom-controls" aria-hidden="false">
+        <button id="zoomOut" class="zoom-btn" aria-label="Zoom out">−</button>
+        <button id="zoomIn" class="zoom-btn" aria-label="Zoom in">+</button>
+    </div>
+</div>
+
+<!-- Popup Overlay for Add/Edit Floor -->
+<div class="overlay" id="overlay" aria-hidden="true">
+    <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+        <h2 id="popupTitle">Add / Edit Floor</h2>
+        <form id="floorForm">
+            <label>Floor Name:</label>
+            <input id="floorName" type="text" placeholder="e.g., 3rd Floor, Ground Floor" required>
+            <div class="btn-group">
+                <button type="button" class="cancel" id="closeForm">Cancel</button>
+                <button type="submit" class="save" id="saveFloorBtn">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- DELETE CONFIRMATION POPUP -->
+<div id="deleteOverlay" class="overlay" aria-hidden="true">
+    <div class="popup delete-popup" role="dialog" aria-modal="true">
+        <h2>Confirm Delete</h2>
+        <p style="margin-top:10px; font-size:15px; text-align: center;">
+            Are you sure you want to delete this floor?
+        </p>
+        <p style="margin-top:5px; font-size:13px; text-align: center; color: #ff6b6b;">
+            Warning: This will also delete all locations on this floor!
+        </p>
+
+        <div class="btn-group">
+            <button id="confirmDeleteBtn" class="action-btn btn-del">Delete</button>
+            <button id="cancelDeleteBtn" class="action-btn btn-edit">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Load JavaScript at the end -->
+<script src="adminFloors.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaryRoutes - Route Preview</title>
+  <link rel="stylesheet" href="map.css" />
+</head>
+<body>
+
+<!--
+  Route Preview Page
+  Displays the selected route on a map with distance and time information
+-->
+<div class="map-container">
+  
+  <!-- Button to go back and select a different route -->
+  <button class="change-btn">← Change route</button>
+
+  <!--
+    Map Display with Path Drawing
+    Shows building floor plan with canvas overlay for drawing the route path
+  -->
+  <div class="map-stage">
+    <img src="../res/images/3rd floor.drawio.png" alt="Building Floor Plan" class="map-image" />
+    <!-- Canvas for drawing navigation path on top of map -->
+    <canvas id="pathCanvas"></canvas>
+  </div>
+
+  <!--
+    Route Markers Legend
+    Shows start and end point indicators (populated by JavaScript)
+  -->
+  <div class="markers-legend">
+    <div class="marker you">Start</div>
+    <div class="marker destination">End</div>
+  </div>
+
+  <!--
+    Route Information Display
+    Shows distance and estimated walking time (updated by JavaScript)
+  -->
+  <div class="route-info">
+    <p><strong>Loading route...</strong></p>
+    <p>Distance: --</p>
+    <p>Estimated time: --</p>
+  </div>
+
+  <!-- Zoom buttons for map navigation -->
+  <div class="zoom-controls">
+    <button class="zoom-btn" title="Zoom out">−</button>
+    <button class="zoom-btn" title="Zoom in">+</button>
+  </div>
+  
+</div>
+
+<!--
+  JavaScript for route display
+  Handles path drawing, zoom controls, and route info updates
+-->
+<script src="map.js"></script>
+
+</body>
+</html>

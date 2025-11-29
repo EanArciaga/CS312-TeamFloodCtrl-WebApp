@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MaryRoutes Management - Sign In</title>
+  <link rel="stylesheet" href="adminSignin.css">
+  <link rel="icon" href="../res/images/MaryRoutesLogo.png" type="image/png">
+</head>
+<body>
+<div class="overlay"></div>
+
+<div class="signin-container">
+  <div class="glass-panel">
+    <img src="../res/images/MaryRoutesLogo.png" alt="MaryRoutes Logo" class="logo">
+
+    <h1>Welcome!</h1>
+    <p class="subtitle">Login to your admin account</p>
+
+    <!-- Added id="login-form" for JS to detect -->
+    <form id="login-form">
+      <p class="form-label">Sign in to continue</p>
+
+      <!-- Added ids for JS access -->
+      <input type="text" id="username" placeholder="Username..." required>
+      <input type="password" id="password" placeholder="Password..." required>
+
+      <button type="submit" class="login-btn">LOG IN</button>
+    </form>
+
+    <!-- Placeholder message display -->
+    <p id="login-message" class="message"></p>
+  </div>
+</div>
+
+<script src="adminSignin.js"></script>
+</body>
+</html>

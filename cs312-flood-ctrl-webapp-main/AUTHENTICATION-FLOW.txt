@@ -1,0 +1,395 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║          FLOODCTRL WEB APP - COMPLETE AUTHENTICATION FLOW                    ║
+║                    WITH EXCEPTION HANDLING                                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 1. USER OPENS LOGIN PAGE (Admin/adminSignin.html)                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    │
+                                    ▼
+         ┌─────────────────────────────────────────┐
+         │  User enters credentials:               │
+         │  - Username                             │
+         │  - Password                             │
+         │                                         │
+         │  Clicks "LOG IN" button                 │
+         └─────────────────────────────────────────┘
+                                    │
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 2. FRONTEND VALIDATION (Admin/adminSignin.js)                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    │
+                    ┌───────────────┴───────────────┐
+                    │ Client-side checks:           │
+                    │ - Fields not empty            │
+                    │ - Basic format validation     │
+                    └───────────────┬───────────────┘
+                                    │
+                    ┌───────────────▼───────────────┐
+                    │   VALID?                      │
+                    └───────────────┬───────────────┘
+                            NO      │      YES
+                    ┌───────────────┴───────────────┐
+                    │                               │
+                    ▼                               ▼
+         ┌──────────────────┐         ┌──────────────────────┐
+         │ Show error msg   │         │ Send POST request to │
+         │ (client-side)    │         │ /api/admin/auth/     │
+         │                  │         │        signin        │
+         └──────────────────┘         └──────────────────────┘
+                                                  │
+                                                  ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 3. RATE LIMITING CHECK (server.js - authLimiter)                            │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    │
+                    ┌───────────────▼───────────────┐
+                    │ Check IP-based rate limit     │
+                    │ Max: 10 requests / 15 min     │
+                    └───────────────┬───────────────┘
+                            YES     │      NO
+                    ┌───────────────┴───────────────┐
+                    │                               │
+                    ▼                               ▼
+    ┌────────────────────────────┐    ┌───────────────────────────┐
+    │ EXCEEDED?                  │    │ Continue to auth route    │
+    │                            │    └───────────────────────────┘
+    │ Return 429 error:          │                 │
+    │ AUTH_RATE_LIMIT_EXCEEDED   │                 │
+    └────────────────────────────┘                 │
+                                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 4. INPUT VALIDATION (routes/auth.js - Lines 62-95)                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    │
+        ┌───────────────────────────┴───────────────────────────┐
+        │                                                       │
+        ▼                                                       ▼
+┌──────────────────┐                                   ┌──────────────────┐
+│ Check #1:        │                                   │ Check #2:        │
+│ Fields present?  │                                   │ Not empty?       │
+│                  │                                   │                  │
+│ NO → 400 error   │                                   │ NO → 400 error   │
+│ MISSING_         │                                   │ EMPTY_           │
+│ CREDENTIALS      │                                   │ CREDENTIALS      │
+└──────────────────┘                                   └──────────────────┘
+        │                                                       │
+        ▼                                                       ▼
+┌──────────────────┐                                   ┌──────────────────┐
+│ Check #3:        │                                   │ Check #4:        │
+│ Username 3-50?   │                                   │ Password 6-100?  │
+│                  │                                   │                  │
+│ NO → 400 error   │                                   │ NO → 400 error   │
+│ INVALID_USERNAME │                                   │ INVALID_PASSWORD │
+│ _LENGTH          │                                   │ _LENGTH          │
+└──────────────────┘                                   └──────────────────┘
+        │                                                       │
+        └───────────────────────────┬───────────────────────────┘
+                                    │
+                                    ▼
+                    ┌───────────────────────────────┐
+                    │ Sanitize input (XSS removal)  │
+                    └───────────────┬───────────────┘
+                                    │
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 5. ACCOUNT LOCKOUT CHECK (routes/auth.js - Lines 103-111)                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    │
+                    ┌───────────────▼───────────────┐
+                    │ Check login attempts for user │
+                    │ Max: 5 attempts / 15 min      │
+                    └───────────────┬───────────────┘
+                            YES     │      NO
+                    ┌───────────────┴───────────────┐
+                    │                               │
+                    ▼                               ▼
+    ┌────────────────────────────┐    ┌───────────────────────────┐
+    │ LOCKED?                    │    │ Continue to database      │
+    │                            │    └───────────────────────────┘
+    │ Return 429 error:          │                 │
+    │ ACCOUNT_LOCKED             │                 │
+    │ + remaining minutes        │                 │
+    └────────────────────────────┘                 │
+                                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 6. DATABASE CONNECTION (routes/auth.js - Lines 115-124)                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    │
+                    ┌───────────────▼───────────────┐
+                    │ Try to get DB connection      │
+                    └───────────────┬───────────────┘
+                          SUCCESS   │    FAIL
+                    ┌───────────────┴───────────────┐
+                    │                               │
+                    ▼                               ▼
+    ┌───────────────────────────┐       ┌──────────────────────────┐
+    │ Execute user query        │       │ Return 503 error:        │
+    │                           │       │ DB_CONNECTION_FAILED     │
+    └───────────────────────────┘       └──────────────────────────┘
+                    │
+                    ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 7. USER LOOKUP (routes/auth.js - Lines 127-141)                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+                    │
+    ┌───────────────▼───────────────┐
+    │ SELECT * FROM users           │
+    │ WHERE username = ?            │
+    └───────────────┬───────────────┘
+            SUCCESS │    FAIL
+    ┌───────────────┴───────────────┐
+    │                               │
+    ▼                               ▼
+┌────────────────────┐   ┌──────────────────────────┐
+│ User found?        │   │ Return 500 error:        │
+└────────────────────┘   │ DB_QUERY_FAILED          │
+    │       │            └──────────────────────────┘
+    NO      YES
+    │       │
+    ▼       ▼
+┌────────────────────┐   ┌──────────────────────────┐
+│ Return 401 error:  │   │ Continue to password     │
+│ INVALID_           │   │ verification             │
+│ CREDENTIALS        │   └──────────────────────────┘
+│                    │                │
+│ (Record failed     │                │
+│  attempt)          │                │
+└────────────────────┘                │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 8. PASSWORD VERIFICATION (routes/auth.js - Lines 162-194)                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                      ┌───────────────▼───────────────┐
+                      │ Check if password is hashed   │
+                      │ (starts with $2?)             │
+                      └───────────────┬───────────────┘
+                            YES       │       NO
+                      ┌───────────────┴───────────────┐
+                      │                               │
+                      ▼                               ▼
+        ┌──────────────────────────┐    ┌──────────────────────────┐
+        │ bcrypt.compare()         │    │ Plain text comparison    │
+        │                          │    │ (legacy support)         │
+        │ Compare hashed password  │    │                          │
+        │                          │    │ If valid: auto-hash &    │
+        │                          │    │ update DB                │
+        └──────────────────────────┘    └──────────────────────────┘
+                      │                               │
+                      └───────────────┬───────────────┘
+                                      │
+                      ┌───────────────▼───────────────┐
+                      │ Password matches?             │
+                      └───────────────┬───────────────┘
+                            YES       │       NO
+                      ┌───────────────┴───────────────┐
+                      │                               │
+                      ▼                               ▼
+        ┌──────────────────────────┐    ┌──────────────────────────┐
+        │ Clear login attempts     │    │ Return 401 error:        │
+        │                          │    │ INVALID_CREDENTIALS      │
+        │ Continue to session      │    │                          │
+        │ creation                 │    │ Record failed attempt    │
+        │                          │    │ + remaining attempts     │
+        └──────────────────────────┘    └──────────────────────────┘
+                      │
+                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 9. SESSION CREATION (routes/auth.js - Lines 218-262)                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+                      │
+      ┌───────────────▼───────────────┐
+      │ req.session.regenerate()      │
+      │ (prevent session fixation)    │
+      └───────────────┬───────────────┘
+              SUCCESS │    FAIL
+      ┌───────────────┴───────────────┐
+      │                               │
+      ▼                               ▼
+┌────────────────┐       ┌──────────────────────────────┐
+│ Set session:   │       │ Return 500 error:            │
+│ - user_id      │       │ SESSION_REGENERATION_FAILED  │
+│ - username     │       └──────────────────────────────┘
+│ - role         │
+│ - loginTime    │
+│ - lastActivity │
+└────────────────┘
+      │
+      ▼
+┌────────────────┐
+│ req.session    │
+│    .save()     │
+└────────────────┘
+      │
+      ├─────── SUCCESS ────────┐
+      │                        │
+      ▼                        ▼
+┌────────────────┐   ┌────────────────────┐
+│ Return 200:    │   │ FAIL → Return 500: │
+│ - success:true │   │ SESSION_SAVE_      │
+│ - user info    │   │ FAILED             │
+│ - sessionId    │   └────────────────────┘
+│ - timestamp    │
+└────────────────┘
+      │
+      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 10. FRONTEND SUCCESS HANDLING (Admin/adminSignin.js)                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+      │
+      ▼
+┌────────────────────────┐
+│ Store in localStorage: │
+│ - loggedInUser         │
+│ - userId               │
+│ - userRole             │
+└────────────────────────┘
+      │
+      ▼
+┌────────────────────────┐
+│ Redirect to:           │
+│ adminHome.html         │
+└────────────────────────┘
+      │
+      ▼
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                       ✅ USER LOGGED IN                                   ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                        EXCEPTION CODES REFERENCE
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ VALIDATION EXCEPTIONS (400 Bad Request)                                     │
+├──────────────────────────┬──────────────────────────────────────────────────┤
+│ MISSING_CREDENTIALS      │ Username or password not provided                │
+│ EMPTY_CREDENTIALS        │ Username or password is empty string             │
+│ INVALID_USERNAME_LENGTH  │ Username not between 3-50 characters             │
+│ INVALID_PASSWORD_LENGTH  │ Password not between 6-100 characters            │
+└──────────────────────────┴──────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ AUTHENTICATION EXCEPTIONS (401 Unauthorized)                                │
+├──────────────────────────┬──────────────────────────────────────────────────┤
+│ INVALID_CREDENTIALS      │ User not found OR wrong password                 │
+│ NOT_AUTHENTICATED        │ No user_id in session                            │
+│ SESSION_EXPIRED          │ Session timeout exceeded (24 hours)              │
+│ NO_SESSION               │ Session doesn't exist                            │
+└──────────────────────────┴──────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ RATE LIMITING EXCEPTIONS (429 Too Many Requests)                            │
+├──────────────────────────┬──────────────────────────────────────────────────┤
+│ ACCOUNT_LOCKED           │ 5 failed login attempts (15 min lockout)         │
+│ AUTH_RATE_LIMIT_EXCEEDED │ Too many requests to auth endpoint               │
+│ RATE_LIMIT_EXCEEDED      │ Too many requests to any API endpoint            │
+└──────────────────────────┴──────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ SERVER EXCEPTIONS (500 Internal Server Error)                               │
+├────────────────────────────┬────────────────────────────────────────────────┤
+│ DB_QUERY_FAILED            │ Database query execution error                 │
+│ PASSWORD_VERIFICATION_     │ Bcrypt comparison error                        │
+│   FAILED                   │                                                │
+│ SESSION_REGENERATION_      │ Cannot regenerate session ID                   │
+│   FAILED                   │                                                │
+│ SESSION_SAVE_FAILED        │ Cannot save session to store                   │
+│ SESSION_DESTROY_FAILED     │ Cannot destroy session on logout               │
+│ SESSION_CHECK_FAILED       │ Error validating session                       │
+│ UNEXPECTED_ERROR           │ Catch-all for unknown errors                   │
+└────────────────────────────┴────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ SERVICE UNAVAILABLE (503 Service Unavailable)                               │
+├────────────────────────────┬────────────────────────────────────────────────┤
+│ DB_CONNECTION_FAILED       │ Cannot connect to MySQL database               │
+└────────────────────────────┴────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                          SECURITY LAYERS APPLIED
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Layer 1: Client-Side Validation (Admin/adminSignin.js)                      │
+│ - Required field checking                                                   │
+│ - Basic format validation                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Layer 2: Rate Limiting (server.js)                                          │
+│ - IP-based request limiting                                                 │
+│ - 10 auth attempts / 15 minutes                                             │
+│ - 100 API requests / 15 minutes                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Layer 3: Input Validation (routes/auth.js)                                  │
+│ - Type checking                                                             │
+│ - Length validation                                                         │
+│ - Empty string detection                                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Layer 4: Input Sanitization (middleware/security.js)                        │
+│ - XSS prevention (HTML/script removal)                                      │
+│ - Event handler removal                                                     │
+│ - JavaScript protocol removal                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Layer 5: Account Lockout (routes/auth.js)                                   │
+│ - Failed attempt tracking                                                   │
+│ - 5 attempts = 15 min lockout                                               │
+│ - Automatic unlock after timeout                                            │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Layer 6: SQL Injection Prevention (Parameterized Queries)                   │
+│ - Prepared statements                                                       │
+│ - Parameter binding                                                         │
+│ - No string concatenation                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Layer 7: Password Security (bcrypt)                                         │
+│ - Bcrypt hashing (10 salt rounds)                                           │
+│ - Constant-time comparison                                                  │
+│ - Rainbow table protection                                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Layer 8: Session Security (express-session)                                 │
+│ - Session ID regeneration                                                   │
+│ - HttpOnly cookies                                                          │
+│ - SameSite protection                                                       │
+│ - 24-hour timeout                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Layer 9: Security Headers (server.js)                                       │
+│ - X-Frame-Options: DENY                                                     │
+│ - X-Content-Type-Options: nosniff                                           │
+│ - X-XSS-Protection: 1; mode=block                                           │
+│ - Referrer-Policy: strict-origin-when-cross-origin                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+                                  SUMMARY
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ Total Exception Types: 16
+✅ Security Layers: 9
+✅ Validation Checks: 8+
+✅ Rate Limits: 2 levels
+✅ Password Hashing: bcrypt (10 rounds)
+✅ Session Security: Regeneration + HttpOnly + SameSite
+✅ Input Sanitization: XSS + SQL injection prevention
+✅ Account Protection: 5 attempt lockout + 15 min timeout
+
+═══════════════════════════════════════════════════════════════════════════════

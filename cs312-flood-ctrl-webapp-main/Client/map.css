@@ -1,0 +1,243 @@
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: url('../res/images/Background.png') center center fixed;
+      background-size: cover;
+      background-repeat: no-repeat;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      margin: 0;
+      flex-direction: column;
+    }
+
+    /* Map layout */
+    .map-container {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .map-stage {
+      position: relative;
+      width: 90%;
+      max-width: 1000px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      background-color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+      transform-origin: center center;
+    }
+
+    .map-image {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Canvas for route overlay */
+    #pathCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Change route button */
+    .change-btn {
+      position: absolute;
+      top: 2em;
+      left: 2em;
+      padding: 0.7em 1.2em;
+      font-size: 1em;
+      font-weight: 500;
+      border: none;
+      border-radius: 8px;
+      background-color: rgba(0, 0, 0, 0.25);
+      color: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    .change-btn:hover {
+      background-color: rgba(0, 0, 0, 0.50);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .change-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Zoom controls */
+    .zoom-controls {
+      position: absolute;
+      bottom: 2em;
+      right: 2em;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5em;
+      z-index: 100;
+    }
+
+    .zoom-btn {
+      background-color: #368591;
+      border: none;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      font-size: 1.8em;
+      font-weight: 300;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-btn:hover {
+      background: white;
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .zoom-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Markers legend */
+    .markers-legend {
+      position: absolute;
+      top: 2em;
+      right: 2em;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5em;
+      z-index: 100;
+    }
+
+    .marker {
+      padding: 0.6em 1.2em;
+      color: white;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 0.9em;
+      font-weight: 500;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(4px);
+    }
+
+    .you {
+      background: #4CAF50;
+    }
+
+    .destination {
+      background: #F44336;
+    }
+
+    /* Route info box */
+    .route-info {
+      position: absolute;
+      bottom: 2em;
+      left: 2em;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 1em 1.5em;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      font-size: 0.95em;
+      max-width: 300px;
+      z-index: 100;
+    }
+
+    .route-info p {
+      margin: 0.4em 0;
+      color: white;
+    }
+
+    .route-info p:first-child {
+      font-size: 1.1em;
+      color: #63B3FF;
+      margin-bottom: 0.7em;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .map-stage {
+        width: 95%;
+        max-width: none;
+        background-color: white;
+      }
+
+      .change-btn,
+      .route-info {
+        left: 1em;
+      }
+
+      .markers-legend,
+      .zoom-controls {
+        right: 1em;
+      }
+
+      .change-btn,
+      .route-info {
+        font-size: 0.85em;
+      }
+
+      .route-info {
+        max-width: 200px;
+        padding: 0.8em 1em;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .map-container {
+        padding: 10px;
+      }
+
+      .change-btn {
+        top: 1em;
+        left: 1em;
+        padding: 0.5em 0.9em;
+        font-size: 0.8em;
+      }
+
+      .markers-legend {
+        top: 1em;
+        right: 1em;
+      }
+
+      .marker {
+        padding: 0.4em 0.8em;
+        font-size: 0.75em;
+      }
+
+      .route-info {
+        bottom: 1em;
+        left: 1em;
+        font-size: 0.75em;
+        max-width: 150px;
+      }
+
+      .zoom-controls {
+        bottom: 1em;
+        right: 1em;
+      }
+
+      .zoom-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.5em;
+      }
+    }

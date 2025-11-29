@@ -1,0 +1,291 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: url('../res/images/Background.png') center center fixed;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  height: 100%;
+  margin: 0;
+  flex-direction: column;
+}
+
+/* Navbar - Matches admin theme */
+.navbar {
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 12px 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(8px);
+  z-index: 5;
+}
+
+.navbar-title {
+  color: white;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand img {
+  width: 36px;
+  height: 36px;
+}
+
+.brand span {
+  color: #fff;
+  font-size: 1.1em;
+  font-weight: 500;
+}
+
+/* Main map area layout */
+.map-container {
+  position: relative;
+  height: calc(100vh - 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  position: absolute;
+  left: 24px;
+  top: 28px;
+  width: 300px;
+  height: 80vh;
+  z-index: 40;
+  pointer-events: auto;
+}
+
+.sidebar-inner {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
+  padding: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(6px);
+  color: white;
+}
+
+/* search */
+.search-wrap {
+  margin-bottom: 12px;
+  color: white;
+}
+
+.search-wrap input[type="search"] {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  background: rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+  color: white;
+}
+
+.search-wrap input[type="search"]::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+/* filter */
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: white;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.filter-row select {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #fff;
+  color: #111;
+  flex: 1;
+  min-width: 80px;
+}
+
+.location-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-x: hidden;
+  padding-right: 4px;
+  color: white;
+  flex: 1;
+}
+
+/* Location card - Matches admin button style */
+.loc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.25);
+  color: white;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(6px);
+  transition: background 0.3s ease, transform 0.1s ease;
+}
+
+.loc-card:hover {
+  background: rgba(0, 0, 0, 0.50);
+  transform: scale(1.03);
+}
+
+.loc-floor {
+  font-size: 12px;
+  margin-bottom: 4px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.loc-text,
+.loc-title,
+.loc-meta,
+.loc-type {
+  color: white;
+}
+
+.loc-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.loc-meta {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.loc-type {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.loc-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.loc-actions .directions {
+  min-width: 76px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(0, 0, 0, 0.25);
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+  transition: background 0.3s ease, transform 0.1s ease;
+}
+
+.loc-actions .directions:hover {
+  background: rgba(0, 0, 0, 0.50);
+  transform: scale(1.03);
+}
+
+/* Map */
+.map-stage {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  padding-right: 60px;
+}
+
+.map-image {
+  max-width: 84%;
+  max-height: 86%;
+  border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  transition: transform 260ms ease;
+  transform-origin: center center;
+  pointer-events: auto;
+}
+
+/* Zoom controls */
+.zoom-controls {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.zoom-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background-color: #358490;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Animations & misc */
+@keyframes slideUp {
+  from {
+    transform: translateY(22px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive tweaks */
+@media (max-width: 900px) {
+  .sidebar {
+    left: 12px;
+    width: 260px;
+  }
+  .map-image {
+    max-width: 94%;
+    max-height: 80%;
+  }
+  .zoom-controls {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .popup {
+    padding: 20px;
+    width: calc(100% - 30px);
+  }
+  .btn-group button {
+    flex-basis: 48%;
+  }
+}

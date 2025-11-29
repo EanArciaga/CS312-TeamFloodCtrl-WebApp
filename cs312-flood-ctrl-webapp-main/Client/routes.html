@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaryRoutes - Routes</title>
+    <link rel="stylesheet" href="routes.css">
+    <link rel="icon" href="../res/images/MaryRoutesLogo.png" type="image/svg+xml">
+</head>
+
+<body>
+
+<!--
+  Routes Selection Page
+  Displays multiple route options for user to choose from
+-->
+
+<!-- Navigation button to return to previous page -->
+<a href="#" class="back-button" onclick="goBack(); return false;">&larr;</a>
+
+<!-- Page title -->
+<main class="content">
+    <h1>Suggested Routes</h1>
+</main>
+
+<!--
+  Routes Container
+  JavaScript will populate this with route options showing:
+  - Starting point
+  - Destination
+  - Distance
+  - Estimated time
+-->
+<section class="routes">
+    <!-- Temporary loading message -->
+    <div style="text-align: center; padding: 40px; color: white;">
+        <p>Loading routes...</p>
+    </div>
+</section>
+
+<!--
+  JavaScript for routes display
+  Fetches and displays available routes from the server
+-->
+<script src="routes.js"></script>
+
+</body>
+</html>
